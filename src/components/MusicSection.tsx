@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
 import { Play, Pause, Volume2, VolumeX } from "lucide-react";
 
 interface Track {
@@ -8,14 +8,14 @@ interface Track {
 }
 
 const tracks: Track[] = [
-  { name: "Binaural Focus (40Hz)", emoji: "🧠", src: "public\\music\\binaural-beats-40hz.mp3" },
-  { name: "Binaural Deep Focus (14Hz)", emoji: "🎯", src: "public\\music\\Deepfocus.mpeg"},
-  { name: "White Noise",  emoji: "⚪", src: "public\\music\\01-White-Noise-10min.mp3 " },
-  { name: "Pink Noise",  emoji: "🩷", src: "public\\music\\Pink.mpeg" },
-  { name: "Brown Noise",  emoji: "🟤", src: "public\\music\\Brown noise.mp3" },
-  { name: "Rain Ambience", emoji: "🌧️", src:"public\\music\\Rain Ambience.mp3" },
-  { name: "Ocean Waves",  emoji: "🌊", src:"public\\music\\Ocean waves.mp3 " },
-  { name: "Forest Birds", emoji: "🌲", src:"public\\music\\Forest birds.mp3"  },
+  { name: "binaural (40Hz)", emoji: "🧠", src: "public/music/binaural-beats-40hz.mp3" },
+  { name: "binaural (14Hz)", emoji: "🎯", src: "public/music/Deepfocus.mpeg"},
+  { name: "white noise",  emoji: "⚪", src: "public/music/01-White-Noise-10min.mp3 " },
+  { name: "pink noise",  emoji: "🩷", src: "public/music/Pink.mpeg" },
+  { name: "brown noise",  emoji: "🟤", src: "public/music/Brown noise.mp3" },
+  { name: "rain ambience", emoji: "🌧️", src:"public/music/Rain Ambience.mp3" },
+  { name: "ocean waves",  emoji: "🌊", src:"public/music/Ocean waves.mp3 " },
+  { name: "forest birds", emoji: "🌲", src:"public/music/Forest birds.mp3"  },
 ];
 
 const MusicSection = () => {
@@ -34,6 +34,30 @@ const audioRef = useRef<HTMLAudioElement | null>(null);
   };
 
   useEffect(() => {
+    const audioRef = useRef<HTMLAudioElement | null>(null);
+const [volume, setVolume] = useState(0.5);
+
+const playSound = (file: string) => {
+  if (audioRef.current) {
+    audioRef.current.pause();
+  }
+
+  const audio = new Audio(`/music/${file}`);
+  audio.volume = volume;
+  audio.loop = true;
+  audio.play().catch(() => {
+    alert("Click again to play sound");
+  });
+
+  audioRef.current = audio;
+};
+
+const changeVolume = (v: number) => {
+  setVolume(v);
+  if (audioRef.current) {
+    audioRef.current.volume = v;
+  }
+};
     return () => {
       stopAudio();
     };
